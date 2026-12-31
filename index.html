@@ -1,0 +1,1046 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Omkar — MIS, Managerial Accounting &amp; Operational Finance</title>
+    <meta name="description" content="Personal portfolio of Omkar — Management Information Systems, Managerial Accounting, and Operational Finance.">
+
+    <!-- Inline SVG Aristocratic Monogram Favicon ("O" in a double-bordered forest green crest with antique gold) -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='6' fill='%231B352D'/%3E%3Crect x='4' y='4' width='56' height='56' rx='4' fill='none' stroke='%238B6F47' stroke-width='1.5'/%3E%3Crect x='8' y='8' width='48' height='48' rx='2' fill='none' stroke='%238B6F47' stroke-width='0.75' stroke-opacity='0.65'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia, serif' font-size='34' font-weight='400' fill='%23E8DEC8'%3EO%3C/text%3E%3C/svg%3E">
+
+    <!-- Google Fonts: Cormorant Garamond, Newsreader, Inter, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF8F4',
+                        parchment: '#F3EFE7',
+                        obsidian: '#161616',
+                        taupe: '#5C5852',
+                        hairline: '#E4DFD6',
+                        forest: '#1B352D',
+                        'forest-hover': '#132721',
+                        bronze: '#8B6F47',
+                        'bronze-light': '#A98E67',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+                        editorial: ['"Newsreader"', 'Georgia', 'serif'],
+                        sans: ['"Inter"', 'system-ui', 'sans-serif'],
+                        mono: ['"JetBrains Mono"', 'monospace'],
+                    },
+                    letterSpacing: {
+                        widest: '0.2em',
+                        editorial: '0.14em',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* Base refinements for institutional editorial feel */
+        body {
+            background-color: #FAF8F4;
+            color: #161616;
+            font-family: 'Inter', system-ui, sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        .tabular-nums {
+            font-variant-numeric: tabular-nums;
+        }
+
+        /* Subtle selection styling */
+        ::selection {
+            background-color: #1B352D;
+            color: #FAF8F4;
+        }
+
+        /* Modal backdrop & smooth reveal */
+        .modal-overlay {
+            transition: opacity 0.25s ease;
+        }
+        .modal-panel {
+            transition: transform 0.25s ease, opacity 0.25s ease;
+        }
+
+        /* Custom subtle scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FAF8F4;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #D5CEC2;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #8B6F47;
+        }
+
+        /* Print Stylesheet: Formats the CV / Resume section cleanly for PDF export */
+        @media print {
+            @page {
+                margin: 14mm 16mm;
+                size: A4 portrait;
+            }
+            body {
+                background-color: #FFFFFF !important;
+                color: #161616 !important;
+                font-size: 11pt;
+            }
+            header, #hero, #about, #portfolio, #writes, footer, .no-print, #project-modal, #essay-modal, #toast-notification {
+                display: none !important;
+            }
+            #cv {
+                padding: 0 !important;
+                margin: 0 !important;
+                border: none !important;
+                display: block !important;
+            }
+            #cv-dossier {
+                border: none !important;
+                box-shadow: none !important;
+                padding: 0 !important;
+                background: #FFFFFF !important;
+            }
+            .print-break-inside-avoid {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body class="bg-ivory text-obsidian selection:bg-forest selection:text-ivory">
+
+    <!-- ==================== NAVIGATION ==================== -->
+    <header class="sticky top-0 z-40 bg-ivory/95 backdrop-blur-sm border-b border-hairline">
+        <div class="max-w-5xl mx-auto px-6 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+            <!-- Brand Monogram & Wordmark -->
+            <a href="#hero" class="flex items-center gap-3.5 group focus:outline-none">
+                <span class="w-8 h-8 rounded border border-bronze/70 bg-forest flex items-center justify-center shadow-sm transition-colors duration-200 group-hover:bg-forest-hover">
+                    <span class="font-serif text-lg text-[#E8DEC8] leading-none pt-0.5">O</span>
+                </span>
+                <span class="font-serif text-xl sm:text-2xl tracking-widest uppercase text-obsidian font-medium">
+                    Omkar
+                </span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-9 text-xs uppercase tracking-editorial text-taupe font-medium">
+                <a href="#about" class="hover:text-obsidian transition-colors duration-200 py-1">About</a>
+                <a href="#portfolio" class="hover:text-obsidian transition-colors duration-200 py-1">Portfolio</a>
+                <a href="#writes" class="hover:text-obsidian transition-colors duration-200 py-1">Writes</a>
+                <a href="#cv" class="hover:text-obsidian transition-colors duration-200 py-1 text-forest border-b border-forest/40 hover:border-forest">CV / Resume</a>
+            </nav>
+
+            <!-- Mobile Menu Toggle -->
+            <button id="mobile-menu-btn" type="button" aria-label="Toggle navigation menu" aria-expanded="false" class="md:hidden p-2 -mr-2 text-obsidian hover:text-forest focus:outline-none rounded">
+                <svg id="menu-icon-open" class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 7.5h16.5M3.75 12h16.5M3.75 16.5h16.5" />
+                </svg>
+                <svg id="menu-icon-close" class="w-6 h-6 hidden" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+            </button>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-hairline bg-ivory px-6 py-5">
+            <nav class="flex flex-col space-y-4 text-xs uppercase tracking-editorial text-taupe font-medium">
+                <a href="#about" class="mobile-nav-link hover:text-obsidian py-1">About</a>
+                <a href="#portfolio" class="mobile-nav-link hover:text-obsidian py-1">Portfolio</a>
+                <a href="#writes" class="mobile-nav-link hover:text-obsidian py-1">Writes</a>
+                <a href="#cv" class="mobile-nav-link text-forest hover:text-obsidian py-1">CV / Resume</a>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <!-- ==================== HERO / MASTHEAD ==================== -->
+        <section id="hero" class="max-w-5xl mx-auto px-6 sm:px-8 pt-20 pb-20 sm:pt-28 sm:pb-24 border-b border-hairline">
+            <div class="max-w-3xl">
+                <p class="text-[11px] sm:text-xs uppercase tracking-widest text-bronze font-medium mb-6">
+                    Management Information Systems &middot; Managerial Accounting &middot; Operational Finance
+                </p>
+
+                <h1 class="font-serif text-5xl sm:text-7xl font-normal text-obsidian tracking-tight leading-[1.05] mb-8">
+                    Omkar
+                </h1>
+
+                <p class="font-editorial text-xl sm:text-2xl text-obsidian/90 leading-relaxed mb-10 max-w-2xl">
+                    Turning raw operational data into decision-grade financial clarity&mdash;bridging structured MIS reporting, first-principles unit economics, and disciplined managerial accounting.
+                </p>
+
+                <!-- Quiet Action Links -->
+                <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-16">
+                    <a href="#portfolio" class="inline-flex items-center gap-2.5 px-6 py-3 rounded bg-forest text-ivory text-xs uppercase tracking-editorial font-medium hover:bg-forest-hover transition-colors duration-200">
+                        View Selected Work
+                        <span aria-hidden="true" class="text-bronze-light">&rarr;</span>
+                    </a>
+                    <a href="#cv" class="inline-flex items-center gap-2 px-6 py-3 rounded border border-hairline bg-transparent text-obsidian text-xs uppercase tracking-editorial font-medium hover:border-bronze hover:text-forest transition-colors duration-200">
+                        Curriculum Vitae
+                    </a>
+                </div>
+            </div>
+
+            <!-- Subtle Metadata Bar -->
+            <div class="pt-8 border-t border-hairline grid grid-cols-1 sm:grid-cols-3 gap-6 text-xs">
+                <div>
+                    <span class="block uppercase tracking-widest text-[10px] text-taupe mb-1">Focus</span>
+                    <span class="text-obsidian font-medium">Operational Finance &amp; MIS</span>
+                </div>
+                <div>
+                    <span class="block uppercase tracking-widest text-[10px] text-taupe mb-1">Core Stack</span>
+                    <span class="text-obsidian font-medium font-mono text-[11px]">Excel &middot; SQL &middot; Power BI</span>
+                </div>
+                <div>
+                    <span class="block uppercase tracking-widest text-[10px] text-taupe mb-1">Location</span>
+                    <span class="text-obsidian font-medium">Maharashtra, India</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== ABOUT SECTION ==================== -->
+        <section id="about" class="max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28 border-b border-hairline">
+            <div class="flex items-baseline justify-between mb-12">
+                <h2 class="font-serif text-3xl sm:text-4xl font-normal text-obsidian">About</h2>
+                <span class="font-mono text-[11px] uppercase tracking-widest text-taupe">01 &mdash; Narrative &amp; Ledger</span>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16">
+                <!-- Left Column: Editorial Narrative -->
+                <div class="lg:col-span-6 space-y-6 font-editorial text-lg text-obsidian/90 leading-relaxed">
+                    <p>
+                        Sound commercial decisions rarely fail from a lack of data; they fail when operational reality and financial reporting speak different languages. My work sits at the intersection of Management Information Systems and managerial accounting&mdash;building clean analytical pipelines that translate daily volume, cost, and inventory movements into an intelligible P&amp;L.
+                    </p>
+                    <p>
+                        I approach financial analysis from first principles: isolating true contribution margins, decomposing price-volume-mix variances, and tracking working capital velocity rather than relying on surface-level revenue metrics.
+                    </p>
+                    <p>
+                        Whether automating recurring executive MIS packs in Power Query and Power BI, querying transactional ledgers in SQL, or structuring dynamic three-statement operational models, the objective remains constant&mdash;reproducible accuracy, auditability, and quiet clarity for leadership.
+                    </p>
+                </div>
+
+                <!-- Right Column: Core Ledger (Competencies) -->
+                <div class="lg:col-span-6">
+                    <div class="border border-hairline rounded bg-parchment/40 p-6 sm:p-8">
+                        <div class="flex items-center justify-between pb-4 mb-6 border-b border-hairline">
+                            <h3 class="font-serif text-2xl text-obsidian">Core Ledger</h3>
+                            <span class="text-[10px] uppercase tracking-widest text-bronze font-medium">Competencies</span>
+                        </div>
+
+                        <div class="space-y-6">
+                            <!-- Ledger Row 1 -->
+                            <div class="pb-5 border-b border-hairline">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="text-xs uppercase tracking-editorial font-semibold text-forest">Managerial Accounting</h4>
+                                    <span class="font-mono text-[11px] text-taupe">I</span>
+                                </div>
+                                <p class="text-sm text-taupe leading-relaxed">
+                                    Cost Allocation, Contribution Margin Architecture, Price-Volume-Mix Variance Analysis, Break-Even &amp; CVP Diagnostics.
+                                </p>
+                            </div>
+
+                            <!-- Ledger Row 2 -->
+                            <div class="pb-5 border-b border-hairline">
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="text-xs uppercase tracking-editorial font-semibold text-forest">MIS &amp; Business Intelligence</h4>
+                                    <span class="font-mono text-[11px] text-taupe">II</span>
+                                </div>
+                                <p class="text-sm text-taupe leading-relaxed">
+                                    Automated Executive Reporting, Power Query (M), Star-Schema Data Modeling, DAX Measures, SQL Data Extraction, Power BI.
+                                </p>
+                            </div>
+
+                            <!-- Ledger Row 3 -->
+                            <div>
+                                <div class="flex items-baseline justify-between mb-2">
+                                    <h4 class="text-xs uppercase tracking-editorial font-semibold text-forest">Operational Finance</h4>
+                                    <span class="font-mono text-[11px] text-taupe">III</span>
+                                </div>
+                                <p class="text-sm text-taupe leading-relaxed">
+                                    Dynamic P&amp;L Modeling, Cash Flow Velocity, Inventory Turnover &amp; Working Capital Cycles, Scenario &amp; Sensitivity Analysis.
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==================== PORTFOLIO PROJECTS SECTION ==================== -->
+        <section id="portfolio" class="max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28 border-b border-hairline">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-12">
+                <div>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-taupe block mb-2">02 &mdash; Selected Dossiers</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-obsidian">Portfolio Projects</h2>
+                </div>
+
+                <!-- Interactive Category Filter Tabs -->
+                <div class="flex flex-wrap gap-2" role="tablist" aria-label="Filter projects by category">
+                    <button type="button" data-filter="all" class="filter-btn px-3.5 py-1.5 rounded text-xs uppercase tracking-editorial font-medium transition-colors duration-200 bg-forest text-ivory">
+                        All
+                    </button>
+                    <button type="button" data-filter="MIS & BI" class="filter-btn px-3.5 py-1.5 rounded text-xs uppercase tracking-editorial font-medium transition-colors duration-200 border border-hairline text-taupe hover:border-bronze hover:text-obsidian">
+                        MIS &amp; BI
+                    </button>
+                    <button type="button" data-filter="Managerial Accounting" class="filter-btn px-3.5 py-1.5 rounded text-xs uppercase tracking-editorial font-medium transition-colors duration-200 border border-hairline text-taupe hover:border-bronze hover:text-obsidian">
+                        Managerial Accounting
+                    </button>
+                    <button type="button" data-filter="Financial Modeling" class="filter-btn px-3.5 py-1.5 rounded text-xs uppercase tracking-editorial font-medium transition-colors duration-200 border border-hairline text-taupe hover:border-bronze hover:text-obsidian">
+                        Financial Modeling
+                    </button>
+                </div>
+            </div>
+
+            <!-- Project Dossiers Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== WRITES SECTION ==================== -->
+        <section id="writes" class="max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28 border-b border-hairline">
+            <div class="flex items-baseline justify-between mb-12">
+                <div>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-taupe block mb-2">03 &mdash; Quarterly Notes &amp; Essays</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-obsidian">Writes</h2>
+                </div>
+                <span class="hidden sm:inline-block text-xs text-taupe italic font-editorial">Click any monograph to read</span>
+            </div>
+
+            <!-- Editorial Essay Index -->
+            <div id="writes-list" class="divide-y divide-hairline border-t border-b border-hairline">
+                <!-- Populated dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==================== CV / RESUME SECTION ==================== -->
+        <section id="cv" class="max-w-5xl mx-auto px-6 sm:px-8 py-20 sm:py-28">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-10 no-print">
+                <div>
+                    <span class="font-mono text-[11px] uppercase tracking-widest text-taupe block mb-2">04 &mdash; Executive Dossier</span>
+                    <h2 class="font-serif text-3xl sm:text-4xl font-normal text-obsidian">Curriculum Vitae</h2>
+                </div>
+                <button type="button" id="print-cv-btn" class="inline-flex items-center gap-2.5 px-5 py-2.5 rounded border border-forest text-forest text-xs uppercase tracking-editorial font-medium hover:bg-forest hover:text-ivory transition-colors duration-200 self-start sm:self-auto">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z" />
+                    </svg>
+                    Print / Save as PDF
+                </button>
+            </div>
+
+            <!-- Print-Ready Executive Dossier Container -->
+            <div id="cv-dossier" class="border border-hairline rounded bg-white/70 p-8 sm:p-12 shadow-[0_1px_3px_rgba(22,22,22,0.03)]">
+                <!-- Dossier Header -->
+                <div class="pb-8 mb-8 border-b border-hairline flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+                    <div>
+                        <h3 class="font-serif text-3xl sm:text-4xl text-obsidian tracking-tight mb-1">Omkar</h3>
+                        <p class="text-xs uppercase tracking-widest text-bronze font-medium">
+                            MIS &middot; Managerial Accounting &middot; Operational Finance
+                        </p>
+                    </div>
+                    <div class="text-xs text-taupe space-y-1 sm:text-right font-mono">
+                        <p>Maharashtra, India</p>
+                        <p>omkar.finance@example.com</p>
+                        <p>linkedin.com/in/omkar &middot; github.com/omkar</p>
+                    </div>
+                </div>
+
+                <!-- Two-Column Resume Body -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
+                    <!-- Left Column (Main Narrative & Applied Work) -->
+                    <div class="lg:col-span-8 space-y-8">
+                        <!-- Profile Summary -->
+                        <div class="print-break-inside-avoid">
+                            <h4 class="text-[11px] uppercase tracking-widest text-forest font-semibold mb-3 pb-1.5 border-b border-hairline">
+                                Profile Summary
+                            </h4>
+                            <p class="text-sm text-obsidian/90 leading-relaxed">
+                                Analytically disciplined finance and MIS practitioner focused on managerial accounting, commercial analytics, and operational finance. Skilled in transforming raw ERP and transactional datasets into automated monthly MIS packages, P&amp;L variance bridges, SKU-level unit economics, and working capital diagnostics using Excel, SQL, and Power BI.
+                            </p>
+                        </div>
+
+                        <!-- Selected Applied Work / Portfolio Highlights -->
+                        <div class="print-break-inside-avoid">
+                            <h4 class="text-[11px] uppercase tracking-widest text-forest font-semibold mb-4 pb-1.5 border-b border-hairline">
+                                Selected Applied Work &amp; Deliverables
+                            </h4>
+                            <div class="space-y-5">
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                                        <h5 class="font-serif text-lg font-medium text-obsidian">Executive MIS &amp; Variance Reporting Engine</h5>
+                                        <span class="font-mono text-[11px] text-taupe">Excel &middot; Power Query &middot; Power BI</span>
+                                    </div>
+                                    <ul class="list-disc list-outside ml-4 text-sm text-taupe space-y-1 leading-relaxed">
+                                        <li>Engineered an automated monthly Actual vs. Budget P&amp;L tracker eliminating manual reconciliation steps via Power Query M transformations.</li>
+                                        <li>Built a dynamic margin bridge waterfall isolating price, volume, mix, and fixed overhead variances with automated exception flags.</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                                        <h5 class="font-serif text-lg font-medium text-obsidian">Unit Economics &amp; SKU Profitability Diagnostic</h5>
+                                        <span class="font-mono text-[11px] text-taupe">SQL &middot; Excel</span>
+                                    </div>
+                                    <ul class="list-disc list-outside ml-4 text-sm text-taupe space-y-1 leading-relaxed">
+                                        <li>Queried multi-table order and cost ledgers using SQL CTEs and window functions to compute true contribution margin per SKU and channel.</li>
+                                        <li>Structured a bottleneck allocation and keep-or-drop decision matrix identifying bottom-decile margin-dilutive SKUs.</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                                        <h5 class="font-serif text-lg font-medium text-obsidian">Working Capital &amp; Cash Conversion Dashboard</h5>
+                                        <span class="font-mono text-[11px] text-taupe">Power BI &middot; SQL &middot; DAX</span>
+                                    </div>
+                                    <ul class="list-disc list-outside ml-4 text-sm text-taupe space-y-1 leading-relaxed">
+                                        <li>Designed a star-schema BI model tracking DIO, DSO, DPO, and the end-to-end Cash Conversion Cycle across operating units.</li>
+                                        <li>Implemented inventory aging cohorts and receivable delinquency buckets to highlight trapped working capital.</li>
+                                    </ul>
+                                </div>
+
+                                <div>
+                                    <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1">
+                                        <h5 class="font-serif text-lg font-medium text-obsidian">Operational P&amp;L &amp; Scenario Forecasting Model</h5>
+                                        <span class="font-mono text-[11px] text-taupe">Excel Financial Modeling</span>
+                                    </div>
+                                    <ul class="list-disc list-outside ml-4 text-sm text-taupe space-y-1 leading-relaxed">
+                                        <li>Constructed a driver-based 3-statement operational model incorporating pricing elasticity, raw material inflation, and two-way sensitivity tables.</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right Column (Technical Stack, Domain Focus, Contact) -->
+                    <div class="lg:col-span-4 space-y-8">
+                        <!-- Technical & Analytical Proficiency -->
+                        <div class="print-break-inside-avoid">
+                            <h4 class="text-[11px] uppercase tracking-widest text-forest font-semibold mb-4 pb-1.5 border-b border-hairline">
+                                Technical Proficiency
+                            </h4>
+                            <div class="space-y-4 text-sm">
+                                <div>
+                                    <span class="block font-medium text-obsidian mb-0.5">Microsoft Excel</span>
+                                    <p class="text-taupe text-xs leading-relaxed">Power Query, Pivot Tables, Dynamic Arrays, XLOOKUP, Financial Modeling, Sensitivity Tables.</p>
+                                </div>
+                                <div>
+                                    <span class="block font-medium text-obsidian mb-0.5">SQL</span>
+                                    <p class="text-taupe text-xs leading-relaxed">Complex Joins, CTEs, Window Functions, Aggregations, Data Cleaning &amp; Reconciliation.</p>
+                                </div>
+                                <div>
+                                    <span class="block font-medium text-obsidian mb-0.5">Power BI</span>
+                                    <p class="text-taupe text-xs leading-relaxed">Star-Schema Data Modeling, DAX Measures, Time Intelligence, Executive Layout Design.</p>
+                                </div>
+                                <div>
+                                    <span class="block font-medium text-obsidian mb-0.5">Accounting &amp; Finance</span>
+                                    <p class="text-taupe text-xs leading-relaxed">Cost Accounting, P&amp;L &amp; Variance Analysis, Working Capital Management, Unit Economics.</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Domain Focus & Independent Study -->
+                        <div class="print-break-inside-avoid">
+                            <h4 class="text-[11px] uppercase tracking-widest text-forest font-semibold mb-3 pb-1.5 border-b border-hairline">
+                                Domain Focus &amp; Study
+                            </h4>
+                            <ul class="text-xs text-taupe space-y-2 leading-relaxed">
+                                <li class="flex items-start gap-2">
+                                    <span class="text-bronze mt-0.5">&bull;</span>
+                                    <span>Managerial Accounting &amp; Cost Systems</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-bronze mt-0.5">&bull;</span>
+                                    <span>Operational Finance &amp; Cash Flow Velocity</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-bronze mt-0.5">&bull;</span>
+                                    <span>Unit Economics &amp; Margin Architecture</span>
+                                </li>
+                                <li class="flex items-start gap-2">
+                                    <span class="text-bronze mt-0.5">&bull;</span>
+                                    <span>Corporate Financial Statement Analysis</span>
+                                </li>
+                            </ul>
+                        </div>
+
+                        <!-- Direct Links -->
+                        <div class="print-break-inside-avoid no-print">
+                            <h4 class="text-[11px] uppercase tracking-widest text-forest font-semibold mb-3 pb-1.5 border-b border-hairline">
+                                Correspondence
+                            </h4>
+                            <div class="flex flex-col space-y-2 text-xs">
+                                <a href="mailto:omkar.finance@example.com" class="text-obsidian hover:text-bronze transition-colors flex items-center justify-between">
+                                    <span>Email</span>
+                                    <span class="font-mono text-taupe">omkar.finance@example.com</span>
+                                </a>
+                                <a href="#cv" data-placeholder-link="LinkedIn profile URL" class="placeholder-action text-obsidian hover:text-bronze transition-colors flex items-center justify-between">
+                                    <span>LinkedIn</span>
+                                    <span class="font-mono text-taupe">/in/omkar &nearr;</span>
+                                </a>
+                                <a href="#cv" data-placeholder-link="GitHub repository URL" class="placeholder-action text-obsidian hover:text-bronze transition-colors flex items-center justify-between">
+                                    <span>GitHub</span>
+                                    <span class="font-mono text-taupe">/omkar &nearr;</span>
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="border-t border-hairline bg-parchment/30 py-16">
+        <div class="max-w-5xl mx-auto px-6 sm:px-8 flex flex-col items-center text-center">
+            <!-- Ornate-yet-minimal SVG "O" Monogram Seal -->
+            <div class="mb-6" aria-hidden="true">
+                <svg width="48" height="48" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <rect x="2" y="2" width="60" height="60" rx="6" fill="#1B352D"/>
+                    <rect x="6" y="6" width="52" height="52" rx="4" stroke="#8B6F47" stroke-width="1.25"/>
+                    <rect x="10" y="10" width="44" height="44" rx="2" stroke="#8B6F47" stroke-width="0.6" stroke-opacity="0.6"/>
+                    <text x="32" y="42" text-anchor="middle" font-family="Cormorant Garamond, Georgia, serif" font-size="32" fill="#E8DEC8">O</text>
+                </svg>
+            </div>
+
+            <!-- Quiet Contact Links -->
+            <div class="flex items-center gap-6 text-xs uppercase tracking-editorial text-taupe mb-6">
+                <a href="mailto:omkar.finance@example.com" class="hover:text-obsidian transition-colors">Email</a>
+                <span class="text-hairline">&middot;</span>
+                <a href="#footer" data-placeholder-link="LinkedIn profile" class="placeholder-action hover:text-obsidian transition-colors">LinkedIn</a>
+                <span class="text-hairline">&middot;</span>
+                <a href="#footer" data-placeholder-link="GitHub profile" class="placeholder-action hover:text-obsidian transition-colors">GitHub</a>
+            </div>
+
+            <p class="text-xs text-taupe/80 font-editorial italic">
+                &copy; 2026 Omkar. Crafted for clarity.
+            </p>
+        </div>
+    </footer>
+
+    <!-- ==================== PROJECT DOSSIER MODAL ==================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="pm-title">
+        <!-- Backdrop -->
+        <div class="modal-backdrop fixed inset-0 bg-obsidian/55 backdrop-blur-[2px]"></div>
+
+        <!-- Modal Panel -->
+        <div class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded bg-ivory border border-hairline shadow-2xl p-6 sm:p-10">
+            <div class="flex items-start justify-between gap-4 pb-6 mb-6 border-b border-hairline">
+                <div>
+                    <div class="flex items-center gap-3 mb-2">
+                        <span id="pm-number" class="font-mono text-xs text-bronze font-medium">01</span>
+                        <span class="text-hairline">&middot;</span>
+                        <span id="pm-category" class="text-[11px] uppercase tracking-widest text-forest font-medium">Category</span>
+                    </div>
+                    <h3 id="pm-title" class="font-serif text-2xl sm:text-3xl text-obsidian leading-tight">Project Title</h3>
+                </div>
+                <button type="button" class="close-modal-btn p-2 -mr-2 text-taupe hover:text-obsidian rounded focus:outline-none" aria-label="Close modal">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div class="space-y-6">
+                <!-- Objective -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-widest text-taupe font-semibold mb-2">Objective</h4>
+                    <p id="pm-objective" class="text-sm text-obsidian/90 leading-relaxed"></p>
+                </div>
+
+                <!-- Analytical Approach -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-widest text-taupe font-semibold mb-2">Analytical Approach</h4>
+                    <p id="pm-approach" class="text-sm text-obsidian/90 leading-relaxed"></p>
+                </div>
+
+                <!-- Key Financial Metrics Ledger -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-widest text-taupe font-semibold mb-3">Key Financial Metrics &amp; Outcomes</h4>
+                    <div class="border border-hairline rounded overflow-hidden bg-parchment/40">
+                        <table class="w-full text-left border-collapse">
+                            <thead>
+                                <tr class="border-b border-hairline text-[10px] uppercase tracking-widest text-taupe bg-parchment/70">
+                                    <th class="py-2.5 px-4 font-medium">Metric / Indicator</th>
+                                    <th class="py-2.5 px-4 font-medium text-right">Output / Benchmark</th>
+                                </tr>
+                            </thead>
+                            <tbody id="pm-metrics" class="divide-y divide-hairline text-xs tabular-nums">
+                                <!-- Populated via JS -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Tools & Architecture -->
+                <div>
+                    <h4 class="text-[11px] uppercase tracking-widest text-taupe font-semibold mb-2">Tools &amp; Architecture</h4>
+                    <div id="pm-tools" class="flex flex-wrap gap-2">
+                        <!-- Populated via JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="pt-6 border-t border-hairline flex flex-wrap gap-3">
+                    <button type="button" data-placeholder-link="Live Dashboard" class="placeholder-action px-5 py-2.5 rounded bg-forest text-ivory text-xs uppercase tracking-editorial font-medium hover:bg-forest-hover transition-colors">
+                        View Live Dashboard
+                    </button>
+                    <button type="button" data-placeholder-link="Workbook / Repository" class="placeholder-action px-5 py-2.5 rounded border border-hairline text-obsidian text-xs uppercase tracking-editorial font-medium hover:border-bronze hover:text-forest transition-colors">
+                        Inspect Workbook / Repo
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== ESSAY READER MODAL ==================== -->
+    <div id="essay-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6" role="dialog" aria-modal="true" aria-labelledby="em-title">
+        <!-- Backdrop -->
+        <div class="modal-backdrop fixed inset-0 bg-obsidian/55 backdrop-blur-[2px]"></div>
+
+        <!-- Distraction-Free Reader Panel -->
+        <div class="modal-panel relative z-10 w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded bg-ivory border border-hairline shadow-2xl px-7 py-8 sm:px-14 sm:py-12">
+            <div class="flex items-center justify-between mb-8 pb-4 border-b border-hairline">
+                <div class="flex items-center gap-3 text-[11px] uppercase tracking-widest text-bronze font-medium">
+                    <span id="em-category">Category</span>
+                    <span class="text-hairline">&middot;</span>
+                    <span id="em-readtime" class="text-taupe">5 min read</span>
+                </div>
+                <button type="button" class="close-modal-btn p-2 -mr-2 text-taupe hover:text-obsidian rounded focus:outline-none" aria-label="Close essay reader">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <article>
+                <p id="em-date" class="font-mono text-xs text-taupe mb-3"></p>
+                <h3 id="em-title" class="font-serif text-3xl sm:text-4xl text-obsidian leading-tight mb-4">Essay Title</h3>
+                <p id="em-thesis" class="font-editorial italic text-lg text-taupe mb-8 pb-8 border-b border-hairline"></p>
+
+                <div id="em-body" class="font-editorial text-[17px] sm:text-[18px] text-obsidian/90 leading-[1.8] space-y-6">
+                    <!-- Populated via JS -->
+                </div>
+            </article>
+
+            <div class="mt-12 pt-6 border-t border-hairline flex items-center justify-between">
+                <span class="font-serif italic text-taupe text-sm">&mdash; Omkar</span>
+                <button type="button" class="close-modal-btn text-xs uppercase tracking-editorial text-forest hover:text-obsidian font-medium">
+                    Close Monograph
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SUBTLE TOAST NOTIFICATION ==================== -->
+    <div id="toast-notification" role="status" aria-live="polite" class="fixed bottom-6 right-6 z-50 hidden max-w-sm rounded border border-bronze/50 bg-forest text-ivory px-5 py-3.5 shadow-lg text-xs tracking-wide">
+        <span id="toast-message"></span>
+    </div>
+
+    <!-- ==================== APPLICATION LOGIC ==================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            // ---------------------------------------------------------
+            // 1. DATA: PORTFOLIO PROJECTS (01 - 04)
+            // ---------------------------------------------------------
+            const projects = [
+                {
+                    id: '01',
+                    category: 'MIS & BI',
+                    title: 'Executive MIS & Variance Reporting Engine',
+                    tools: ['Excel', 'Power Query', 'Power BI'],
+                    summary: 'Automated monthly Actual vs. Budget P&L tracker, margin bridge waterfall, and exception reporting designed for leadership reviews.',
+                    outcome: 'Reduced monthly close reporting cycle by ~65% with zero manual copy-paste.',
+                    objective: 'Replace fragmented, manually reconciled departmental spreadsheets with a single, auditable monthly Management Information System (MIS) capable of surfacing P&L variances immediately after trial balance close.',
+                    approach: 'Constructed an automated Power Query (M) ingestion pipeline mapping raw GL exports to a standardized management P&L hierarchy. Implemented a DAX-driven Price-Volume-Mix (PVM) bridge waterfall and threshold-based exception flags highlighting cost centers exceeding ±5% budget variance.',
+                    metrics: [
+                        { label: 'Reporting Automation', value: '100% Refreshable Pipeline' },
+                        { label: 'Variance Decomposition', value: 'Price / Volume / Mix / Fixed' },
+                        { label: 'Exception Threshold', value: '±5.0% Budget Deviation' },
+                        { label: 'Cycle Time Reduction', value: '~65% Faster Monthly Pack' }
+                    ]
+                },
+                {
+                    id: '02',
+                    category: 'Managerial Accounting',
+                    title: 'Unit Economics & SKU Profitability Diagnostic',
+                    tools: ['SQL', 'Excel'],
+                    summary: 'Contribution margin analysis across product lines, bottleneck resource allocation, and a structured keep-or-drop decision matrix.',
+                    outcome: 'Identified 14% of SKUs generating negative post-fulfillment contribution.',
+                    objective: 'Move beyond blended gross margin reporting to uncover true unit-level economics across 250+ SKUs, accounting for variable fulfillment, discounts, returns, and constrained production hours.',
+                    approach: 'Extracted and joined order-line, bill-of-materials, and logistics cost tables using SQL CTEs and window functions. Built an Excel diagnostic matrix calculating Contribution Margin per Constrained Unit (CM/hr) to rank SKUs into Retain, Reprice, or Rationalize quadrants.',
+                    metrics: [
+                        { label: 'SKU Granularity', value: '250+ Active Line Items' },
+                        { label: 'Dilutive Tail Identified', value: '14.2% of Catalog' },
+                        { label: 'Primary Decision Metric', value: 'CM per Constrained Hour' },
+                        { label: 'Projected Margin Lift', value: '+240 bps Portfolio CM' }
+                    ]
+                },
+                {
+                    id: '03',
+                    category: 'MIS & BI',
+                    title: 'Working Capital & Cash Conversion Dashboard',
+                    tools: ['Power BI', 'SQL', 'DAX'],
+                    summary: 'End-to-end tracking of DIO, DSO, DPO, inventory turnover, and cash flow velocity across operating units.',
+                    outcome: 'Surfaced ₹1.8 Cr in slow-moving inventory aged beyond 120 days.',
+                    objective: 'Provide operational finance teams with real-time visibility into how operating decisions translate into liquidity, bridging the gap between accounting profit and free cash flow.',
+                    approach: 'Modeled accounts receivable, payable, and inventory sub-ledgers into a clean star schema in Power BI. Authored DAX time-intelligence measures for rolling 12-month Cash Conversion Cycle (CCC), aging cohorts, and supplier payment term compliance.',
+                    metrics: [
+                        { label: 'Core Liquidity Metric', value: 'CCC = DIO + DSO − DPO' },
+                        { label: 'Inventory Aging Audit', value: '0–30 / 31–60 / 61–120 / 120+ d' },
+                        { label: 'Receivables Coverage', value: 'Customer Credit Bucketed' },
+                        { label: 'Working Capital Insight', value: 'Trapped Cash Flagged Early' }
+                    ]
+                },
+                {
+                    id: '04',
+                    category: 'Financial Modeling',
+                    title: 'Operational P&L & Scenario Forecasting Model',
+                    tools: ['Excel'],
+                    summary: 'Dynamic 3-statement operational model with pricing elasticity, cost inflation drivers, and two-way sensitivity data tables.',
+                    outcome: 'Enabled instant stress-testing across Base, Downside, and Expansion cases.',
+                    objective: 'Build an institutional-grade, driver-based financial model allowing management to evaluate capital allocation, pricing shifts, and raw material volatility without breaking formula integrity.',
+                    approach: 'Separated Inputs, Calculations, and Outputs into strictly formatted tabs with built-in balance sheet and cash flow reconciliation checks. Integrated scenario toggles (Base / Conservative / Upside) and two-way Excel Data Tables mapping EBITDA sensitivity to volume and input cost swings.',
+                    metrics: [
+                        { label: 'Model Architecture', value: 'Integrated 3-Statement' },
+                        { label: 'Scenario Engine', value: '3 Dynamic Operating Cases' },
+                        { label: 'Sensitivity Matrix', value: 'Price Elasticity × COGS %' },
+                        { label: 'Integrity Checks', value: 'Automated Balance & Cash Audit' }
+                    ]
+                }
+            ];
+
+            // ---------------------------------------------------------
+            // 2. DATA: WRITES / ESSAYS (4 Monographs)
+            // ---------------------------------------------------------
+            const essays = [
+                {
+                    id: 'cash-flow-velocity',
+                    date: 'October 2026',
+                    category: 'Operational Finance',
+                    readTime: '6 min read',
+                    title: 'Cash Flow Velocity Over Vanity Revenue',
+                    thesis: 'Why top-line expansion without working capital discipline quietly starves profitable enterprises.',
+                    paragraphs: [
+                        'In commercial reviews, top-line revenue commands the loudest applause. Yet experienced operational finance practitioners know that revenue is merely an accounting promise until it clears the bank. A business can post record quarterly growth on its income statement while simultaneously marching toward a liquidity crunch if its Cash Conversion Cycle expands unchecked.',
+                        'Cash flow velocity measures how rapidly a rupee deployed into raw materials, labor, or customer acquisition returns as unrestricted cash. When sales teams chase volume by extending generous credit terms (inflating DSO) or operations over-procures stock to avoid stockouts (inflating DIO), growth begins to consume cash rather than generate it.',
+                        'Managerial reporting must therefore elevate working capital metrics to the same tier as revenue and EBITDA. Pairing every regional sales summary with its corresponding receivables aging and inventory turn immediately aligns commercial incentives with balance sheet health.',
+                        'Ultimately, sustainable compounding is governed not by how fast a company books invoices, but by how efficiently it recycles capital. Revenue feeds vanity; cash flow velocity funds resilience.'
+                    ]
+                },
+                {
+                    id: 'goodharted-kpi',
+                    date: 'August 2026',
+                    category: 'Systems & MIS',
+                    readTime: '5 min read',
+                    title: 'The Anatomy of a Goodharted KPI: Why MIS Dashboards Fail',
+                    thesis: 'When a metric becomes a target, it ceases to be a reliable measure—and how paired counter-metrics restore truth.',
+                    paragraphs: [
+                        'Most Management Information Systems do not fail because of broken SQL queries or unattractive charts; they fail because they measure isolated proxies that teams learn to optimize at the expense of the underlying business. Charles Goodhart observed this decades ago: once a measure becomes a target, it ceases to be a good measure.',
+                        'Consider a procurement team evaluated solely on unit purchase price variance. Left unchecked, the dashboard turns green as buyers switch to cheaper suppliers—while manufacturing absorbs higher defect rates, rework costs, and production delays that appear on someone else’s P&L line. The MIS faithfully reports a victory while total enterprise margin quietly erodes.',
+                        'The remedy lies in architectural discipline: never publish a primary operational KPI without its natural counter-metric. Pair unit cost with defect rate; pair sales volume with realized contribution margin; pair inventory reduction with order fill rate.',
+                        'An effective MIS is not a wall of gauges. It is a balanced system of tensions designed to surface trade-offs honestly, ensuring that local optimization never masquerades as enterprise performance.'
+                    ]
+                },
+                {
+                    id: 'margin-architecture',
+                    date: 'May 2026',
+                    category: 'Managerial Accounting',
+                    readTime: '7 min read',
+                    title: 'Margin Architecture from First Principles',
+                    thesis: 'Deconstructing blended gross margins to separate structural pricing power from disguised fixed-cost absorption.',
+                    paragraphs: [
+                        'Financial accounting is designed for external compliance, grouping costs by statutory function rather than operational behavior. When managers rely exclusively on statutory gross margin to make pricing or product-mix decisions, they routinely misread how costs actually respond to volume.',
+                        'First-principles margin architecture begins by ruthlessly separating truly variable costs—materials, direct packaging, payment gateway fees, and last-mile freight—from step-fixed and structural overheads. Only after isolating true Contribution Margin can leadership see how much incremental cash each additional unit contributes toward covering fixed infrastructure.',
+                        'In multi-product businesses, blended margins are particularly deceptive. A healthy 38% company-wide gross margin frequently conceals a stark Pareto distribution: a core set of high-contribution products subsidizing a long tail of complex, low-turn SKUs that consume disproportionate warehouse space and managerial attention.',
+                        'Rebuilding the P&L around contribution layers transforms accounting from a historical scorecard into an active decision engine—clarifying exactly where to defend price, where to prune complexity, and where volume genuinely creates operating leverage.'
+                    ]
+                },
+                {
+                    id: 'inventory-frozen-cash',
+                    date: 'February 2026',
+                    category: 'Working Capital',
+                    readTime: '5 min read',
+                    title: 'Inventory as Frozen Cash: Reading the Balance Sheet Operationally',
+                    thesis: 'Viewing warehouse stock not as a benign current asset, but as depreciating liquidity waiting to be unlocked.',
+                    paragraphs: [
+                        'On a balance sheet, inventory sits comfortably under Current Assets, creating a subtle psychological illusion of wealth. Operationally, however, excess inventory is anything but liquid—it is frozen cash incurring silent carrying costs every single day it remains unsold.',
+                        'Beyond the obvious opportunity cost of tied-up capital, aging stock attracts warehousing rent, insurance, shrinkage, and the quiet risk of obsolescence. A SKU sitting untouched for 180 days rarely exits at full list price; it eventually demands markdowns that compress future gross margins.',
+                        'Reading the balance sheet operationally means disaggregating total inventory into velocity tiers and aging cohorts. Tracking Days Inventory Outstanding (DIO) at the category level—rather than as a single company-wide average—exposes where fast-moving staples are masking stagnant, slow-moving stock.',
+                        'Disciplined inventory management is one of the highest-return levers in operational finance. Every week shaved off inventory holding periods releases cash directly back to the business without requiring a single rupee of external financing.'
+                    ]
+                }
+            ];
+
+            // ---------------------------------------------------------
+            // 3. RENDER PORTFOLIO PROJECTS & FILTERING
+            // ---------------------------------------------------------
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            function renderProjects(filterCategory) {
+                const filtered = filterCategory === 'all'
+                    ? projects
+                    : projects.filter(p => p.category === filterCategory);
+
+                projectsGrid.innerHTML = filtered.map(project => `
+                    <article
+                        data-project-id="${project.id}"
+                        tabindex="0"
+                        role="button"
+                        aria-label="Open dossier for ${project.title}"
+                        class="project-card group cursor-pointer border border-hairline rounded bg-white/50 hover:bg-white hover:border-bronze/70 transition-all duration-200 p-6 sm:p-8 flex flex-col justify-between focus:outline-none focus:ring-1 focus:ring-bronze"
+                    >
+                        <div>
+                            <div class="flex items-center justify-between mb-5">
+                                <span class="font-mono text-xs text-bronze font-medium">${project.id}</span>
+                                <span class="text-[10px] uppercase tracking-widest text-forest font-medium px-2.5 py-0.5 rounded bg-forest/5 border border-forest/15">
+                                    ${project.category}
+                                </span>
+                            </div>
+
+                            <h3 class="font-serif text-2xl text-obsidian group-hover:text-forest transition-colors leading-snug mb-3">
+                                ${project.title}
+                            </h3>
+
+                            <p class="text-sm text-taupe leading-relaxed mb-6">
+                                ${project.summary}
+                            </p>
+                        </div>
+
+                        <div class="pt-5 border-t border-hairline space-y-3">
+                            <p class="text-xs text-obsidian/90 font-medium leading-relaxed">
+                                <span class="text-bronze mr-1.5">&mdash;</span>${project.outcome}
+                            </p>
+                            <div class="flex items-center justify-between pt-1">
+                                <div class="flex flex-wrap gap-1.5">
+                                    ${project.tools.map(tool => `
+                                        <span class="font-mono text-[10px] text-taupe bg-parchment px-2 py-0.5 rounded border border-hairline/80">${tool}</span>
+                                    `).join('')}
+                                </div>
+                                <span class="text-[11px] uppercase tracking-editorial text-forest font-medium group-hover:translate-x-0.5 transition-transform">
+                                    Dossier &rarr;
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `).join('');
+
+                // Attach click & keyboard listeners to rendered cards
+                document.querySelectorAll('.project-card').forEach(card => {
+                    card.addEventListener('click', () => openProjectModal(card.dataset.projectId));
+                    card.addEventListener('keydown', (e) => {
+                        if (e.key === 'Enter' || e.key === ' ') {
+                            e.preventDefault();
+                            openProjectModal(card.dataset.projectId);
+                        }
+                    });
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-forest', 'text-ivory');
+                        b.classList.add('border', 'border-hairline', 'text-taupe', 'hover:border-bronze', 'hover:text-obsidian');
+                    });
+                    btn.classList.remove('border', 'border-hairline', 'text-taupe', 'hover:border-bronze', 'hover:text-obsidian');
+                    btn.classList.add('bg-forest', 'text-ivory');
+                    renderProjects(btn.dataset.filter);
+                });
+            });
+
+            // Initial render
+            renderProjects('all');
+
+            // ---------------------------------------------------------
+            // 4. RENDER WRITES / ESSAYS INDEX
+            // ---------------------------------------------------------
+            const writesList = document.getElementById('writes-list');
+
+            writesList.innerHTML = essays.map(essay => `
+                <article
+                    data-essay-id="${essay.id}"
+                    tabindex="0"
+                    role="button"
+                    aria-label="Read essay: ${essay.title}"
+                    class="essay-row group cursor-pointer py-7 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline hover:bg-parchment/40 -mx-4 px-4 rounded transition-colors duration-200 focus:outline-none focus:ring-1 focus:ring-bronze"
+                >
+                    <div class="md:col-span-3 flex items-center md:flex-col md:items-start gap-3 md:gap-1">
+                        <span class="font-mono text-xs text-taupe">${essay.date}</span>
+                        <span class="text-[10px] uppercase tracking-widest text-bronze font-medium">${essay.category} &middot; ${essay.readTime}</span>
+                    </div>
+                    <div class="md:col-span-8">
+                        <h3 class="font-serif text-2xl text-obsidian group-hover:text-forest transition-colors leading-snug mb-1.5">
+                            ${essay.title}
+                        </h3>
+                        <p class="font-editorial text-base text-taupe leading-relaxed">
+                            ${essay.thesis}
+                        </p>
+                    </div>
+                    <div class="md:col-span-1 hidden md:flex justify-end">
+                        <span class="text-taupe group-hover:text-forest group-hover:translate-x-1 transition-all text-sm">&rarr;</span>
+                    </div>
+                </article>
+            `).join('');
+
+            document.querySelectorAll('.essay-row').forEach(row => {
+                row.addEventListener('click', () => openEssayModal(row.dataset.essayId));
+                row.addEventListener('keydown', (e) => {
+                    if (e.key === 'Enter' || e.key === ' ') {
+                        e.preventDefault();
+                        openEssayModal(row.dataset.essayId);
+                    }
+                });
+            });
+
+            // ---------------------------------------------------------
+            // 5. MODAL MANAGEMENT (Project Dossier & Essay Reader)
+            // ---------------------------------------------------------
+            const projectModal = document.getElementById('project-modal');
+            const essayModal = document.getElementById('essay-modal');
+
+            function openProjectModal(id) {
+                const project = projects.find(p => p.id === id);
+                if (!project) return;
+
+                document.getElementById('pm-number').textContent = project.id;
+                document.getElementById('pm-category').textContent = project.category;
+                document.getElementById('pm-title').textContent = project.title;
+                document.getElementById('pm-objective').textContent = project.objective;
+                document.getElementById('pm-approach').textContent = project.approach;
+
+                document.getElementById('pm-metrics').innerHTML = project.metrics.map(m => `
+                    <tr>
+                        <td class="py-2.5 px-4 text-obsidian/90">${m.label}</td>
+                        <td class="py-2.5 px-4 text-right font-mono text-forest font-medium">${m.value}</td>
+                    </tr>
+                `).join('');
+
+                document.getElementById('pm-tools').innerHTML = project.tools.map(t => `
+                    <span class="font-mono text-xs text-obsidian bg-parchment px-3 py-1 rounded border border-hairline">${t}</span>
+                `).join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function openEssayModal(id) {
+                const essay = essays.find(e => e.id === id);
+                if (!essay) return;
+
+                document.getElementById('em-category').textContent = essay.category;
+                document.getElementById('em-readtime').textContent = essay.readTime;
+                document.getElementById('em-date').textContent = essay.date;
+                document.getElementById('em-title').textContent = essay.title;
+                document.getElementById('em-thesis').textContent = essay.thesis;
+                document.getElementById('em-body').innerHTML = essay.paragraphs
+                    .map(p => `<p>${p}</p>`)
+                    .join('');
+
+                essayModal.classList.remove('hidden');
+                essayModal.classList.add('flex');
+                document.body.style.overflow = 'hidden';
+            }
+
+            function closeAllModals() {
+                [projectModal, essayModal].forEach(modal => {
+                    modal.classList.add('hidden');
+                    modal.classList.remove('flex');
+                });
+                document.body.style.overflow = '';
+            }
+
+            // Close buttons & backdrop clicks
+            document.querySelectorAll('.close-modal-btn, .modal-backdrop').forEach(el => {
+                el.addEventListener('click', closeAllModals);
+            });
+
+            // Escape key to close modals
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    closeAllModals();
+                }
+            });
+
+            // ---------------------------------------------------------
+            // 6. MOBILE MENU TOGGLE
+            // ---------------------------------------------------------
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+
+            function toggleMobileMenu(forceClose = false) {
+                const isOpen = !mobileMenu.classList.contains('hidden');
+                const shouldClose = forceClose || isOpen;
+
+                if (shouldClose) {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIconOpen.classList.add('hidden');
+                    menuIconClose.classList.remove('hidden');
+                    mobileMenuBtn.setAttribute('aria-expanded', 'true');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu(false));
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            // ---------------------------------------------------------
+            // 7. PRINT CV BUTTON
+            // ---------------------------------------------------------
+            document.getElementById('print-cv-btn').addEventListener('click', () => {
+                window.print();
+            });
+
+            // ---------------------------------------------------------
+            // 8. SUBTLE TOAST FOR PLACEHOLDER LINKS (No alert())
+            // ---------------------------------------------------------
+            const toastEl = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            let toastTimeout = null;
+
+            function showToast(message) {
+                toastMsg.textContent = message;
+                toastEl.classList.remove('hidden');
+                clearTimeout(toastTimeout);
+                toastTimeout = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                }, 3200);
+            }
+
+            document.querySelectorAll('.placeholder-action').forEach(el => {
+                el.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const label = el.dataset.placeholderLink || 'Link';
+                    showToast(`${label} placeholder — ready for your live URL.`);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
